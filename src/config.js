@@ -13,6 +13,7 @@ export const CONFIG = {
   GRADUATE_SEAL_INITIALS: "NVK",
   SCHOOL_NAME: "Trường Đại học Tài nguyên và Môi trường Hà Nội",
   SCHOOL_SHORT: "HUNRE",
+  SCHOOL_LOGO_URL: "https://hunre.edu.vn/media/data/docs/thong-bao/2019/logo.jpg",
   CLASS_INFO: "Khóa DH12 · 2026",
   DEGREE_TITLE: "Cử nhân",
   QUOTE: "Trí thức là hành trang, tốt nghiệp là khởi đầu của những chân trời mới.",
@@ -20,7 +21,7 @@ export const CONFIG = {
 
   // Thông tin ngày lễ tốt nghiệp
   GRADUATION_DATE: "20/06/2026",
-  GRADUATION_TIME: "7h15 – 12h",
+  GRADUATION_TIME: "9h15 – 12h",
   GRADUATION_DAY: "Sáng thứ 7",
   GRADUATION_ISO_DATE: "2026-06-20T07:15:00+07:00",
 

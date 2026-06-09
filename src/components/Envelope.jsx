@@ -5,7 +5,8 @@ function Envelope({ onOpen }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
 
-  const handleOpen = () => {
+  const handleOpen = (e) => {
+    // Ngăn chặn click đúp hoặc click liên tục khi đang mở
     if (isOpened) return;
     setIsOpened(true);
     // Kích hoạt hiển thị thiệp mời sau khi hiệu ứng mở bì thư hoàn tất (1.2 giây)
@@ -22,48 +23,76 @@ function Envelope({ onOpen }) {
       onClick={handleOpen}
     >
       <div className="envelope">
-        {/* Thiệp mời lấp ló bên trong (z-index thấp hơn nắp gấp để giấu kín) */}
-        <div className="envelope-letter-peek">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/e/e5/HUNRE_Logo.png" 
-            className="peek-logo" 
-            alt={`Logo ${CONFIG.SCHOOL_SHORT}`}
-          />
-          <h2 className="peek-title">Thư Mời</h2>
-          <span className="peek-subtitle">Lễ Tốt Nghiệp</span>
-          <p style={{ fontSize: '0.8rem', color: '#1b365d', fontWeight: 'bold', marginTop: '10px' }}>
-            Tân Cử Nhân:<br />
-            <span style={{ color: '#d4af37' }}>{CONFIG.GRADUATE_NAME}</span>
-          </p>
+        {/* Lớp nền phía sau bên trong bì thư */}
+        <div className="envelope-back">
+          <div className="envelope-inner-liner"></div>
         </div>
 
-        {/* Nắp gấp trái/phải */}
-        <div className="envelope-flap-left-right"></div>
+        {/* Thiệp mời lấp ló bên trong (sẽ trượt thẳng lên trên khi click mở) */}
+        <div className={`envelope-letter ${isOpened ? 'slide-up' : ''}`}>
+          <div className="letter-header">
+            <img 
+              src={CONFIG.SCHOOL_LOGO_URL} 
+              className="letter-logo" 
+              alt={`Logo ${CONFIG.SCHOOL_SHORT}`}
+            />
+            <span className="letter-school-name">{CONFIG.SCHOOL_SHORT}</span>
+          </div>
+          
+          <div className="letter-body">
+            <span className="letter-welcome-title">Thư Mời</span>
+            <span className="letter-welcome-sub">LỄ TỐT NGHIỆP</span>
+            
+            <div className="letter-recipient-box">
+              <span className="letter-recipient-label">TÂN CỬ NHÂN:</span>
+              <h3 className="letter-recipient-name">{CONFIG.GRADUATE_NAME}</h3>
+            </div>
+            
+            <span className="letter-footer-decor">✦ ✦ ✦</span>
+          </div>
+        </div>
 
-        {/* Nắp gấp dưới */}
+        {/* Nắp gấp bên trái (sử dụng clip-path trong CSS) */}
+        <div className="envelope-flap-left"></div>
+
+        {/* Nắp gấp bên phải (sử dụng clip-path trong CSS) */}
+        <div className="envelope-flap-right"></div>
+
+        {/* Nắp gấp phía dưới (sử dụng clip-path trong CSS) */}
         <div className="envelope-flap-bottom"></div>
 
-        {/* Nắp bì thư trên */}
-        <div className="envelope-flap" style={{
+        {/* Nắp gấp phía trên (có tính năng lật 3D 180 độ) */}
+        <div className="envelope-flap-top" style={{
           transform: isOpened ? 'rotateX(180deg)' : (isHovered ? 'rotateX(40deg)' : 'rotateX(0deg)'),
-          zIndex: isOpened ? 1 : 6
-        }}></div>
-
-        {/* Con dấu sáp */}
-        <div className="envelope-wax-seal" style={{
-          opacity: isOpened ? 0 : 1,
-          transform: isOpened ? 'scale(0.8) translateY(-20px)' : '',
-          transition: 'all 0.4s ease-out'
         }}>
-          <span>{CONFIG.GRADUATE_SEAL_INITIALS}</span>
+          <div className="flap-top-outer"></div>
+          <div className="flap-top-inner"></div>
+        </div>
+
+        {/* Con dấu sáp (Wax Seal) ở chính giữa khớp nắp */}
+        <div 
+          className={`envelope-wax-seal ${isOpened ? 'broken' : ''} ${isHovered ? 'lifted' : ''}`}
+          onClick={handleOpen}
+        >
+          <div className="seal-body">
+            <img 
+              src={CONFIG.SCHOOL_LOGO_URL} 
+              className="seal-school-logo" 
+              alt="HUNRE Seal" 
+            />
+            <div className="seal-outer-ring"></div>
+          </div>
         </div>
       </div>
 
-      {/* Bóng của bì thư */}
+      {/* Bóng đổ của bì thư */}
       <div className="envelope-shadow"></div>
 
       {/* Chỉ dẫn mở thư */}
-      <div className="open-instruction">
+      <div className="open-instruction" style={{
+        opacity: isOpened ? 0 : 1,
+        transition: 'opacity 0.4s ease-out'
+      }}>
         <span>Nhấn vào để mở thư mời</span>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 5v14M19 12l-7 7-7-7" />

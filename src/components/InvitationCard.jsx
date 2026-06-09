@@ -23,7 +23,7 @@ function InvitationCard({ isVisible }) {
         {/* Logo trường ở đầu */}
         <div className="school-header-top">
           <img 
-            src="https://hunre.edu.vn/media/data/docs/thong-bao/2019/logo.jpg" 
+            src={CONFIG.SCHOOL_LOGO_URL} 
             className="school-logo-top" 
             alt={`${CONFIG.SCHOOL_SHORT} Logo`} 
           />
